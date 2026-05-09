@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard – GCash CMS Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">G</div>
+            <div>
+                <div class="logo-text">GCash CMS</div>
+                <div class="logo-sub">ADMIN PORTAL</div>
+            </div>
+        </div>
+
+        <div class="sidebar-nav">
+            <div class="sidebar-section">Main</div>
+            <div class="nav-item"><a class="nav-link active" href="dashboard.html"><i class="bi bi-grid-1x2"></i> Dashboard</a></div>
+            <div class="nav-item"><a class="nav-link" href="transaction.html"><i class="bi bi-arrow-left-right"></i> Transactions</a></div>
+            <div class="nav-item"><a class="nav-link" href="wallet.html"><i class="bi bi-wallet2"></i> Wallet</a></div>
+
+            <div class="sidebar-section">Management</div>
+            <div class="nav-item"><a class="nav-link" href="branch.html"><i class="bi bi-building"></i> Branches</a></div>
+            <div class="nav-item"><a class="nav-link" href="staff.html"><i class="bi bi-people"></i> Staff</a></div>
+
+            <div class="sidebar-section">System</div>
+            <div class="nav-item"><a class="nav-link" href="settings.html"><i class="bi bi-gear"></i> Settings</a></div>
+            <div class="nav-item"><a class="nav-link" href="../login.html"><i class="bi bi-box-arrow-left"></i> Logout</a></div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="avatar">AA</div>
+                <div class="user-info">
+                    <div class="user-name">Admin Account</div>
+                    <div class="user-role">Super Administrator</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <div class="main-content">
+        <div class="topbar">
+            <button class="btn-icon btn border-0 d-md-none" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+            <div>
+                <div class="topbar-title">Dashboard</div>
+                <div class="topbar-subtitle">Thursday, May 1, 2024</div>
+            </div>
+            <div class="topbar-actions ms-auto">
+                <button class="notif-btn"><i class="bi bi-bell" style="font-size:17px"></i><span class="notif-badge"></span></button>
+                <div class="avatar-sm" style="width:36px;height:36px;font-size:13px">AA</div>
+            </div>
+        </div>
+
+        <div class="page-body">
+
+            <!-- KPI STATS -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="d-flex align-items-start justify-content-between">
+                            <div>
+                                <div class="stat-label">Total Cash In</div>
+                                <div class="stat-value" style="color:var(--gcash-green)">₱318,500</div>
+                                <div class="stat-meta"><i class="bi bi-arrow-up text-success"></i> +12.4% today</div>
+                            </div>
+                            <div class="stat-icon" style="background:var(--gcash-green-light);color:var(--gcash-green)">
+                                <i class="bi bi-arrow-down-circle-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="d-flex align-items-start justify-content-between">
+                            <div>
+                                <div class="stat-label">Total Cash Out</div>
+                                <div class="stat-value" style="color:var(--gcash-red)">₱184,200</div>
+                                <div class="stat-meta"><i class="bi bi-arrow-down text-danger"></i> -3.1% today</div>
+                            </div>
+                            <div class="stat-icon" style="background:var(--gcash-red-light);color:var(--gcash-red)">
+                                <i class="bi bi-arrow-up-circle-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="d-flex align-items-start justify-content-between">
+                            <div>
+                                <div class="stat-label">Net Balance</div>
+                                <div class="stat-value">₱319,430</div>
+                                <div class="stat-meta"><i class="bi bi-building"></i> 4 active branches</div>
+                            </div>
+                            <div class="stat-icon" style="background:var(--gcash-blue-light);color:var(--gcash-blue)">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="d-flex align-items-start justify-content-between">
+                            <div>
+                                <div class="stat-label">Transactions</div>
+                                <div class="stat-value">248</div>
+                                <div class="stat-meta"><i class="bi bi-clock"></i> Today's count</div>
+                            </div>
+                            <div class="stat-icon" style="background:var(--gcash-yellow-light);color:#b38600">
+                                <i class="bi bi-arrow-left-right"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <!-- BRANCH BALANCES -->
+                <div class="col-lg-7">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h6>Branch Overview</h6>
+                            <a href="branch.html" class="btn btn-sm btn-outline-primary">View All</a>
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Branch</th>
+                                        <th>Balance</th>
+                                        <th>Transactions</th>
+                                        <th>Utilization</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="avatar-sm" style="background:linear-gradient(135deg,#007aff,#5aa3ff)">M</div>
+                                                <div>
+                                                    <div class="fw-semibold" style="font-size:13px">Makati Branch</div>
+                                                    <div style="font-size:11px;color:var(--text-muted)">BR-001</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="amount-neutral">₱125,430</td>
+                                        <td>84 txns</td>
+                                        <td style="min-width:100px">
+                                            <div class="progress">
+                                                <div class="progress-bar bg-primary" style="width:72%"></div>
+                                            </div>
+                                            <div style="font-size:10px;color:var(--text-muted);margin-top:3px">72%</div>
+                                        </td>
+                                        <td><span class="status-dot active"></span><span style="font-size:12px;color:var(--gcash-green)">Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="avatar-sm" style="background:linear-gradient(135deg,#5856d6,#7c7aff)">O</div>
+                                                <div>
+                                                    <div class="fw-semibold" style="font-size:13px">Ortigas Branch</div>
+                                                    <div style="font-size:11px;color:var(--text-muted)">BR-002</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="amount-neutral">₱87,200</td>
+                                        <td>61 txns</td>
+                                        <td style="min-width:100px">
+                                            <div class="progress">
+                                                <div class="progress-bar" style="width:55%;background:var(--gcash-green)"></div>
+                                            </div>
+                                            <div style="font-size:10px;color:var(--text-muted);margin-top:3px">55%</div>
+                                        </td>
+                                        <td><span class="status-dot active"></span><span style="font-size:12px;color:var(--gcash-green)">Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="avatar-sm" style="background:linear-gradient(135deg,#ff9500,#ffb340)">Q</div>
+                                                <div>
+                                                    <div class="fw-semibold" style="font-size:13px">Quezon City Branch</div>
+                                                    <div style="font-size:11px;color:var(--text-muted)">BR-003</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="amount-neutral">₱64,800</td>
+                                        <td>72 txns</td>
+                                        <td style="min-width:100px">
+                                            <div class="progress">
+                                                <div class="progress-bar" style="width:41%;background:#ff9500"></div>
+                                            </div>
+                                            <div style="font-size:10px;color:var(--text-muted);margin-top:3px">41%</div>
+                                        </td>
+                                        <td><span class="status-dot active"></span><span style="font-size:12px;color:var(--gcash-green)">Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <div class="avatar-sm" style="background:linear-gradient(135deg,#8e8e93,#aeaeb2)">P</div>
+                                                <div>
+                                                    <div class="fw-semibold" style="font-size:13px">Pasig Branch</div>
+                                                    <div style="font-size:11px;color:var(--text-muted)">BR-004</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="amount-neutral">₱42,000</td>
+                                        <td>31 txns</td>
+                                        <td style="min-width:100px">
+                                            <div class="progress">
+                                                <div class="progress-bar bg-secondary" style="width:26%"></div>
+                                            </div>
+                                            <div style="font-size:10px;color:var(--text-muted);margin-top:3px">26%</div>
+                                        </td>
+                                        <td><span class="status-dot inactive"></span><span style="font-size:12px;color:var(--text-muted)">Inactive</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RECENT ACTIVITY -->
+                <div class="col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h6>Recent Transactions</h6>
+                            <a href="transaction.html" class="btn btn-sm btn-outline-primary">View All</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-item">
+                                <div class="activity-icon" style="background:var(--gcash-green-light);color:var(--gcash-green)"><i class="bi bi-arrow-down-circle-fill"></i></div>
+                                <div class="activity-info">
+                                    <div class="activity-title">Cash In — 0917-123-4567</div>
+                                    <div class="activity-meta">Makati · 09:12 AM</div>
+                                </div>
+                                <div class="amount-positive">+₱5,000</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon" style="background:var(--gcash-red-light);color:var(--gcash-red)"><i class="bi bi-arrow-up-circle-fill"></i></div>
+                                <div class="activity-info">
+                                    <div class="activity-title">Cash Out — 0918-234-5678</div>
+                                    <div class="activity-meta">Ortigas · 09:45 AM</div>
+                                </div>
+                                <div class="amount-negative">-₱2,500</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon" style="background:var(--gcash-green-light);color:var(--gcash-green)"><i class="bi bi-arrow-down-circle-fill"></i></div>
+                                <div class="activity-info">
+                                    <div class="activity-title">Cash In — 0919-345-6789</div>
+                                    <div class="activity-meta">QC Branch · 10:02 AM</div>
+                                </div>
+                                <div class="amount-positive">+₱10,000</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon" style="background:var(--gcash-yellow-light);color:#b38600"><i class="bi bi-clock"></i></div>
+                                <div class="activity-info">
+                                    <div class="activity-title">Cash Out — 0920-456-7890</div>
+                                    <div class="activity-meta">Makati · 10:18 AM · Pending</div>
+                                </div>
+                                <div class="amount-negative">-₱1,500</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon" style="background:var(--gcash-red-light);color:var(--gcash-red)"><i class="bi bi-x-circle-fill"></i></div>
+                                <div class="activity-info">
+                                    <div class="activity-title">Cash In — 0921-567-8901</div>
+                                    <div class="activity-meta">Pasig · 10:35 AM · Failed</div>
+                                </div>
+                                <div class="amount-positive">₱3,000</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUMMARY ROW -->
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body text-center py-4">
+                            <div style="font-size:32px;margin-bottom:8px">🏦</div>
+                            <div class="stat-label">Active Branches</div>
+                            <div class="stat-value text-center">4</div>
+                            <a href="branch.html" class="btn btn-sm btn-outline-primary mt-2">Manage Branches</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body text-center py-4">
+                            <div style="font-size:32px;margin-bottom:8px">👥</div>
+                            <div class="stat-label">Total Staff</div>
+                            <div class="stat-value text-center">12</div>
+                            <a href="staff.html" class="btn btn-sm btn-outline-primary mt-2">Manage Staff</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body text-center py-4">
+                            <div style="font-size:32px;margin-bottom:8px">💰</div>
+                            <div class="stat-label">Total Wallet Balance</div>
+                            <div class="stat-value text-center" style="font-size:22px">₱319,430</div>
+                            <a href="wallet.html" class="btn btn-sm btn-outline-primary mt-2">View Wallet</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+</body>
+
+</html>

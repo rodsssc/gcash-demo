@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GCash Accounts – GCash CMS Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+         :root {
+            --gcash-blue: #007aff;
+            --gcash-blue-dark: #0056cc;
+            --gcash-blue-light: #e8f2ff;
+            --gcash-green: #00c853;
+            --gcash-green-light: #e6faf0;
+            --gcash-red: #ff3b30;
+            --gcash-red-light: #fff0ef;
+            --gcash-yellow: #ffcc00;
+            --gcash-yellow-light: #fffbe6;
+            --sidebar-bg: #0a1628;
+            --sidebar-width: 240px;
+            --topbar-height: 64px;
+            --body-bg: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-primary: #1a2332;
+            --text-secondary: #6b7a8d;
+            --text-muted: #9aa5b4;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.10), 0 4px 12px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 16px;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--body-bg);
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        /* SIDEBAR */
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--sidebar-bg);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        
+        .sidebar::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .sidebar-logo {
+            padding: 20px 20px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sidebar-logo .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gcash-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .sidebar-logo .logo-text {
+            font-size: 15px;
+            font-weight: 700;
+            color: white;
+            line-height: 1.2;
+        }
+        
+        .sidebar-logo .logo-sub {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.45);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .sidebar-section {
+            padding: 16px 12px 4px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .sidebar-nav {
+            padding: 4px 10px;
+            flex: 1;
+        }
+        
+        .nav-item {
+            margin-bottom: 2px;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: var(--radius-sm);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13.5px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.18s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .nav-link.active {
+            background: rgba(0, 122, 255, 0.18);
+            color: #4da3ff;
+        }
+        
+        .nav-link.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 20px;
+            background: var(--gcash-blue);
+            border-radius: 0 3px 3px 0;
+        }
+        
+        .nav-link i {
+            width: 18px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .sidebar-footer {
+            padding: 12px 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .sidebar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background 0.18s;
+        }
+        
+        .sidebar-user:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+        
+        .sidebar-user .avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--gcash-blue), #5aa3ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .sidebar-user .user-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .sidebar-user .user-name {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: white;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .sidebar-user .user-role {
+            font-size: 10.5px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        /* MAIN LAYOUT */
+        
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .topbar {
+            height: var(--topbar-height);
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .topbar-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .topbar-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .page-body {
+            padding: 24px;
+            flex: 1;
+        }
+        /* CARDS */
+        
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .card-header h6 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        /* STAT CARDS */
+        
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        
+        .stat-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+        
+        .stat-label {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 8px;
+        }
+        
+        .stat-value {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-primary);
+            font-family: 'DM Mono', monospace;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        
+        .stat-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        /* BADGES */
+        
+        .badge-active {
+            background: var(--gcash-green-light);
+            color: #00994a;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+        
+        .badge-inactive {
+            background: #f0f4f8;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+        
+        .badge-lowbal {
+            background: var(--gcash-red-light);
+            color: #cc2e25;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+        
+        .badge-cashin {
+            background: var(--gcash-green-light);
+            color: #00994a;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+        
+        .badge-cashout {
+            background: var(--gcash-red-light);
+            color: #cc2e25;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+        
+        .badge-success {
+            background: var(--gcash-green-light);
+            color: #00994a;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+        /* TABLES */
+        
+        .table {
+            font-size: 13.5px;
+            margin-bottom: 0;
+        }
+        
+        .table thead th {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 16px;
+            background: #fafbfd;
+            white-space: nowrap;
+        }
+        
+        .table tbody td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f4f8;
+            vertical-align: middle;
+            color: var(--text-primary);
+        }
+        
+        .table tbody tr:hover {
+            background: #fafbfd;
+        }
+        
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .amount-high {
+            color: var(--gcash-green);
+            font-weight: 700;
+            font-family: 'DM Mono', monospace;
+        }
+        
+        .amount-med {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-family: 'DM Mono', monospace;
+        }
+        
+        .amount-low {
+            color: var(--gcash-red);
+            font-weight: 700;
+            font-family: 'DM Mono', monospace;
+        }
+        /* BUTTONS */
+        
+        .btn {
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            padding: 8px 16px;
+        }
+        
+        .btn-primary {
+            background: var(--gcash-blue);
+            border-color: var(--gcash-blue);
+        }
+        
+        .btn-primary:hover {
+            background: var(--gcash-blue-dark);
+            border-color: var(--gcash-blue-dark);
+        }
+        
+        .btn-outline-primary {
+            color: var(--gcash-blue);
+            border-color: var(--gcash-blue);
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--gcash-blue);
+        }
+        
+        .btn-outline-secondary {
+            color: var(--text-secondary);
+            border-color: var(--border-color);
+        }
+        
+        .btn-sm {
+            padding: 5px 12px;
+            font-size: 12px;
+        }
+        
+        .btn-icon {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+        }
+        /* FORMS */
+        
+        .form-label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+        
+        .form-control,
+        .form-select {
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 13.5px;
+            padding: 9px 12px;
+            color: var(--text-primary);
+            transition: border-color 0.18s, box-shadow 0.18s;
+        }
+        
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--gcash-blue);
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12);
+        }
+        /* NOTIFICATION BELL */
+        
+        .notif-btn {
+            position: relative;
+            background: none;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: background 0.18s;
+        }
+        
+        .notif-btn:hover {
+            background: var(--body-bg);
+        }
+        
+        .notif-badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 8px;
+            height: 8px;
+            background: var(--gcash-red);
+            border-radius: 50%;
+            border: 1.5px solid white;
+        }
+        /* WALLET BALANCE CARD */
+        
+        .wallet-balance-card {
+            background: linear-gradient(135deg, var(--gcash-blue) 0%, #0056cc 100%);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wallet-balance-card::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+        }
+        
+        .wallet-balance-card::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: -20px;
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 50%;
+        }
+        /* INTEGRATION HINT BANNER */
+        
+        .integration-banner {
+            background: linear-gradient(135deg, #e8f2ff 0%, #f0f7ff 100%);
+            border: 1.5px solid rgba(0, 122, 255, 0.2);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .integration-banner .icon-wrap {
+            width: 38px;
+            height: 38px;
+            background: rgba(0, 122, 255, 0.12);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gcash-blue);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        
+        .integration-banner .title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gcash-blue);
+        }
+        
+        .integration-banner .desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 1px;
+        }
+        /* AVATAR */
+        
+        .avatar-sm {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gcash-blue), #5aa3ff);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+        /* TEXT MONO */
+        
+        .text-mono {
+            font-family: 'DM Mono', monospace;
+        }
+        /* STATUS DOT */
+        
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        
+        .status-dot.active {
+            background: var(--gcash-green);
+        }
+        
+        .status-dot.inactive {
+            background: var(--text-muted);
+        }
+        /* MODAL MINI TABLE */
+        
+        .modal-content {
+            border-radius: var(--radius-lg);
+            border: none;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .modal-header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 18px 24px;
+        }
+        
+        .modal-footer {
+            border-top: 1px solid var(--border-color);
+            padding: 14px 24px;
+        }
+        
+        .modal-body {
+            padding: 20px 24px;
+        }
+        
+        .modal-title {
+            font-size: 15px;
+            font-weight: 700;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f4f8;
+            font-size: 13.5px;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-row .label {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .detail-row .value {
+            font-weight: 600;
+        }
+        
+        .mini-table {
+            font-size: 12px;
+        }
+        
+        .mini-table thead th {
+            font-size: 10.5px;
+            padding: 7px 10px;
+            background: #fafbfd;
+        }
+        
+        .mini-table tbody td {
+            padding: 8px 10px;
+        }
+        /* ACCOUNT ID CHIP */
+        
+        .acct-id-chip {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            background: #f0f4f8;
+            color: var(--text-secondary);
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        /* PROGRESS BAR */
+        
+        .progress {
+            height: 6px;
+            border-radius: 10px;
+            background: var(--border-color);
+        }
+        
+        .progress-bar {
+            border-radius: 10px;
+        }
+        /* RESPONSIVE */
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.25s;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .tag-blue {
+            background: var(--gcash-blue-light);
+            color: var(--gcash-blue);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">G</div>
+            <div>
+                <div class="logo-text">GCash CMS</div>
+                <div class="logo-sub">ADMIN PORTAL</div>
+            </div>
+        </div>
+        <div class="sidebar-nav">
+            <div class="sidebar-section">Main</div>
+            <div class="nav-item"><a class="nav-link" href="dashboard.html"><i class="bi bi-grid-1x2"></i> Dashboard</a></div>
+            <div class="nav-item"><a class="nav-link" href="transaction.html"><i class="bi bi-arrow-left-right"></i> Transactions</a></div>
+            <div class="nav-item"><a class="nav-link active" href="wallet.html"><i class="bi bi-wallet2"></i> Wallet</a></div>
+            <div class="sidebar-section">Management</div>
+            <div class="nav-item"><a class="nav-link" href="branch.html"><i class="bi bi-building"></i> Branches</a></div>
+            <div class="nav-item"><a class="nav-link" href="staff.html"><i class="bi bi-people"></i> Staff</a></div>
+            <div class="sidebar-section">System</div>
+            <div class="nav-item"><a class="nav-link" href="settings.html"><i class="bi bi-gear"></i> Settings</a></div>
+            <div class="nav-item"><a class="nav-link" href="../login.html"><i class="bi bi-box-arrow-left"></i> Logout</a></div>
+        </div>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="avatar">AA</div>
+                <div class="user-info">
+                    <div class="user-name">Admin Account</div>
+                    <div class="user-role">Super Administrator</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="topbar">
+            <button class="btn-icon btn border-0 d-md-none" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+            <div>
+                <div class="topbar-title">GCash Account Management</div>
+                <div class="topbar-subtitle">Multi-branch wallet monitoring</div>
+            </div>
+            <div class="topbar-actions ms-auto">
+                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#addAccountModal">
+                    <i class="bi bi-plus-circle me-1"></i>Add GCash Account
+                </button>
+                <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-download me-1"></i>Export</button>
+                <button class="notif-btn"><i class="bi bi-bell" style="font-size:17px"></i><span class="notif-badge"></span></button>
+            </div>
+        </div>
+
+        <div class="page-body">
+
+            <!-- INTEGRATION HINT BANNER -->
+            <div class="integration-banner mb-4">
+                <div class="icon-wrap"><i class="bi bi-link-45deg"></i></div>
+                <div>
+                    <div class="title"><i class="bi bi-info-circle me-1"></i>Transaction Integration</div>
+                    <div class="desc">Each Cash In / Cash Out transaction on the <strong>Transactions</strong> page is linked to one of these accounts. Account balances update automatically with every processed transaction.</div>
+                </div>
+                <a href="transaction.html" class="btn btn-sm btn-outline-primary ms-auto flex-shrink-0">
+                    <i class="bi bi-arrow-left-right me-1"></i>View Transactions
+                </a>
+            </div>
+
+            <!-- BRANCH FILTER -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-3">
+                            <label class="form-label">Search</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-search" style="color:var(--text-muted)"></i></span>
+                                <input type="text" class="form-control border-start-0 ps-0" id="searchInput" placeholder="Alias or GCash number" />
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Branch</label>
+                            <select class="form-select" id="branchFilter">
+                                <option value="">All Branches</option>
+                                <option value="Makati">Makati</option>
+                                <option value="Ortigas">Ortigas</option>
+                                <option value="QC Branch">QC Branch</option>
+                                <option value="Pasig">Pasig</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Low Balance">Low Balance</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-primary w-100" onclick="applyFilter()">Filter</button>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-outline-secondary w-100" onclick="clearFilter()">Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUMMARY STATS -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="d-flex align-items-start justify-content-between">
+                            <div>
+                                <div class="stat-label">Total Accounts</div>
+                                <div class="stat-value">10</div>
+                                <div class="stat-meta"><i class="bi bi-wallet2"></i> Across 4 branches</div>
+                            </div>
+                            <div class="stat-icon" style="background:var(--gcash-blue-light);color:var(--gcash-blue)">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="d-flex align-items-start justify-content-between">
+                            <div>
+                                <div class="stat-label">Combined Balance</div>
+                                <div class="stat-value" style="font-size:20px;color:var(--gcash-blue)">₱586,450</div>
+                                <div class="stat-meta"><i class="bi bi-graph-up"></i> All active accounts</div>
+                            </div>
+                            <div class="stat-icon" style="background:var(--gcash-blue-light);color:var(--gcash-blue)">
+                                <i class="bi bi-cash-stack"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="d-flex align-items-start justify-content-between">
+                            <div>
+                                <div class="stat-label">Active Accounts</div>
+                                <div class="stat-value" style="color:var(--gcash-green)">8</div>
+                                <div class="stat-meta"><i class="bi bi-check-circle"></i> Operational</div>
+                            </div>
+                            <div class="stat-icon" style="background:var(--gcash-green-light);color:var(--gcash-green)">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="d-flex align-items-start justify-content-between">
+                            <div>
+                                <div class="stat-label">Inactive Accounts</div>
+                                <div class="stat-value" style="color:var(--text-muted)">2</div>
+                                <div class="stat-meta"><i class="bi bi-dash-circle"></i> Disabled</div>
+                            </div>
+                            <div class="stat-icon" style="background:#f0f4f8;color:var(--text-muted)">
+                                <i class="bi bi-dash-circle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACCOUNT TABLE -->
+            <div class="card">
+                <div class="card-header">
+                    <h6><i class="bi bi-wallet2 me-2" style="color:var(--gcash-blue)"></i>GCash Account Registry</h6>
+                    <span style="font-size:12px;color:var(--text-muted)" id="recordCount">10 accounts found</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table" id="accountTable">
+                        <thead>
+                            <tr>
+                                <th>Account ID</th>
+                                <th>Alias</th>
+                                <th>GCash Number</th>
+                                <th>Branch</th>
+                                <th>Current Balance</th>
+                                <th>Total Cash In</th>
+                                <th>Total Cash Out</th>
+                                <th>Status</th>
+                                <th>Last Transaction</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accountTableBody">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-body d-flex align-items-center justify-content-between border-top">
+                    <span style="font-size:12.5px;color:var(--text-muted)" id="paginationInfo">Showing 1–10 of 10 records</span>
+                    <nav>
+                        <ul class="pagination pagination-sm mb-0">
+                            <li class="page-item disabled"><a class="page-link" href="#">‹</a></li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">›</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ── VIEW DETAILS MODAL ── -->
+    <div class="modal fade" id="viewAccountModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <div class="modal-title" id="modalAccountAlias">Main Wallet – Makati</div>
+                        <div style="font-size:12px;color:var(--text-muted)" id="modalAccountId">ACC-MKT-001</div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3 mb-3">
+                        <!-- Balance summary mini cards -->
+                        <div class="col-4">
+                            <div class="stat-card text-center py-3">
+                                <div class="stat-label">Current Balance</div>
+                                <div class="stat-value" style="font-size:18px;color:var(--gcash-blue)" id="modalBalance">₱85,000</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-card text-center py-3">
+                                <div class="stat-label">Total Cash In</div>
+                                <div class="stat-value" style="font-size:18px;color:var(--gcash-green)" id="modalCashIn">₱210,000</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-card text-center py-3">
+                                <div class="stat-label">Total Cash Out</div>
+                                <div class="stat-value" style="font-size:18px;color:var(--gcash-red)" id="modalCashOut">₱125,000</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Details -->
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h6>Account Details</h6>
+                        </div>
+                        <div class="card-body py-0">
+                            <div class="detail-row">
+                                <span class="label">Account Alias</span>
+                                <span class="value" id="modalDetailAlias">Main Wallet – Makati</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">GCash Number</span>
+                                <span class="value text-mono" id="modalDetailNumber">0917-123-4567</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Branch</span>
+                                <span class="value" id="modalDetailBranch">Makati</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Status</span>
+                                <span id="modalDetailStatus"><span class="badge-active">Active</span></span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Linked Transactions</span>
+                                <span class="value"><span class="tag tag-blue"><i class="bi bi-arrow-left-right me-1"></i>Used in Cash In / Cash Out</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions Mini Table -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h6>Recent Transactions</h6>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table mini-table">
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="modalRecentTxns"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                    <button class="btn btn-sm btn-outline-primary"><i class="bi bi-clock-history me-1"></i>Full Transaction History</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── ADD ACCOUNT MODAL ── -->
+    <div class="modal fade" id="addAccountModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">Add GCash Account</div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Account Alias <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" placeholder="e.g. Main Wallet – Makati" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">GCash Number <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" placeholder="0917-XXX-XXXX" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Branch <span class="text-danger">*</span></label>
+                        <select class="form-select">
+                            <option value="">Select Branch</option>
+                            <option>Makati</option>
+                            <option>Ortigas</option>
+                            <option>QC Branch</option>
+                            <option>Pasig</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Initial Balance</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">₱</span>
+                            <input type="number" class="form-control" placeholder="0.00" />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select class="form-select">
+                            <option>Active</option>
+                            <option>Inactive</option>
+                        </select>
+                    </div>
+                    <div class="p-3 rounded" style="background:var(--gcash-blue-light);font-size:12px;color:var(--gcash-blue)">
+                        <i class="bi bi-info-circle me-1"></i> This account will be available for selection during Cash In / Cash Out transactions on the Transactions page.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-sm btn-primary" data-bs-dismiss="modal"><i class="bi bi-plus-circle me-1"></i>Add Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── TRANSACTION HISTORY MODAL ── -->
+    <div class="modal fade" id="txnHistoryModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <div class="modal-title" id="txnHistoryTitle">Transaction History</div>
+                        <div style="font-size:12px;color:var(--text-muted)" id="txnHistorySubtitle"></div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table mini-table">
+                            <thead>
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Staff</th>
+                                    <th>Date & Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="txnHistoryBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                    <button class="btn btn-sm btn-outline-primary"><i class="bi bi-download me-1"></i>Export</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ── STATIC DATA ──────────────────────────────────────────────────────
+        const accounts = [{
+            id: 'ACC-MKT-001',
+            alias: 'Main Wallet',
+            branch: 'Makati',
+            number: '0917-123-4567',
+            balance: 85000,
+            cashIn: 210000,
+            cashOut: 125000,
+            status: 'Active',
+            lastTxn: '2024-05-01 09:12 AM',
+            txns: [{
+                ref: 'TXN-20240501-001',
+                type: 'Cash In',
+                amount: 5000,
+                date: '2024-05-01 09:12 AM',
+                status: 'Completed',
+                staff: 'J. Reyes'
+            }, {
+                ref: 'TXN-20240430-018',
+                type: 'Cash Out',
+                amount: -2000,
+                date: '2024-04-30 03:45 PM',
+                status: 'Completed',
+                staff: 'J. Reyes'
+            }, {
+                ref: 'TXN-20240430-010',
+                type: 'Cash In',
+                amount: 10000,
+                date: '2024-04-30 11:00 AM',
+                status: 'Completed',
+                staff: 'J. Reyes'
+            }, ]
+        }, {
+            id: 'ACC-MKT-002',
+            alias: 'Backup Wallet',
+            branch: 'Makati',
+            number: '0917-987-6543',
+            balance: 12500,
+            cashIn: 50000,
+            cashOut: 37500,
+            status: 'Active',
+            lastTxn: '2024-04-30 04:30 PM',
+            txns: [{
+                ref: 'TXN-20240430-022',
+                type: 'Cash In',
+                amount: 8000,
+                date: '2024-04-30 04:30 PM',
+                status: 'Completed',
+                staff: 'J. Reyes'
+            }, {
+                ref: 'TXN-20240429-015',
+                type: 'Cash Out',
+                amount: -3500,
+                date: '2024-04-29 02:00 PM',
+                status: 'Completed',
+                staff: 'J. Reyes'
+            }, ]
+        }, {
+            id: 'ACC-ORT-001',
+            alias: 'Ortigas Wallet 1',
+            branch: 'Ortigas',
+            number: '0918-234-5678',
+            balance: 95200,
+            cashIn: 280000,
+            cashOut: 184800,
+            status: 'Active',
+            lastTxn: '2024-05-01 09:45 AM',
+            txns: [{
+                ref: 'TXN-20240501-002',
+                type: 'Cash Out',
+                amount: -2500,
+                date: '2024-05-01 09:45 AM',
+                status: 'Completed',
+                staff: 'M. Santos'
+            }, {
+                ref: 'TXN-20240501-006',
+                type: 'Cash In',
+                amount: 7500,
+                date: '2024-05-01 11:00 AM',
+                status: 'Completed',
+                staff: 'M. Santos'
+            }, ]
+        }, {
+            id: 'ACC-ORT-002',
+            alias: 'Ortigas Wallet 2',
+            branch: 'Ortigas',
+            number: '0918-345-6789',
+            balance: 3800,
+            cashIn: 45000,
+            cashOut: 41200,
+            status: 'Low Balance',
+            lastTxn: '2024-04-29 02:15 PM',
+            txns: [{
+                ref: 'TXN-20240429-009',
+                type: 'Cash Out',
+                amount: -5000,
+                date: '2024-04-29 02:15 PM',
+                status: 'Completed',
+                staff: 'M. Santos'
+            }, ]
+        }, {
+            id: 'ACC-QC-001',
+            alias: 'QC Wallet 1',
+            branch: 'QC Branch',
+            number: '0919-345-6789',
+            balance: 120000,
+            cashIn: 350000,
+            cashOut: 230000,
+            status: 'Active',
+            lastTxn: '2024-05-01 10:02 AM',
+            txns: [{
+                ref: 'TXN-20240501-003',
+                type: 'Cash In',
+                amount: 10000,
+                date: '2024-05-01 10:02 AM',
+                status: 'Completed',
+                staff: 'A. Cruz'
+            }, {
+                ref: 'TXN-20240501-007',
+                type: 'Cash Out',
+                amount: -4000,
+                date: '2024-05-01 11:22 AM',
+                status: 'Completed',
+                staff: 'A. Cruz'
+            }, ]
+        }, {
+            id: 'ACC-QC-002',
+            alias: 'QC Wallet 2',
+            branch: 'QC Branch',
+            number: '0919-456-7890',
+            balance: 54300,
+            cashIn: 130000,
+            cashOut: 75700,
+            status: 'Active',
+            lastTxn: '2024-04-30 01:20 PM',
+            txns: [{
+                ref: 'TXN-20240430-011',
+                type: 'Cash In',
+                amount: 15000,
+                date: '2024-04-30 01:20 PM',
+                status: 'Completed',
+                staff: 'A. Cruz'
+            }, ]
+        }, {
+            id: 'ACC-QC-003',
+            alias: 'QC Reserve',
+            branch: 'QC Branch',
+            number: '0919-567-8901',
+            balance: 0,
+            cashIn: 20000,
+            cashOut: 20000,
+            status: 'Inactive',
+            lastTxn: '2024-04-15 10:00 AM',
+            txns: []
+        }, {
+            id: 'ACC-PSG-001',
+            alias: 'Pasig Wallet 1',
+            branch: 'Pasig',
+            number: '0920-678-9012',
+            balance: 72450,
+            cashIn: 180000,
+            cashOut: 107550,
+            status: 'Active',
+            lastTxn: '2024-05-01 10:35 AM',
+            txns: [{
+                ref: 'TXN-20240501-005',
+                type: 'Cash In',
+                amount: 3000,
+                date: '2024-05-01 10:35 AM',
+                status: 'Failed',
+                staff: 'R. Villanueva'
+            }, {
+                ref: 'TXN-20240430-019',
+                type: 'Cash In',
+                amount: 8000,
+                date: '2024-04-30 09:00 AM',
+                status: 'Completed',
+                staff: 'R. Villanueva'
+            }, ]
+        }, {
+            id: 'ACC-PSG-002',
+            alias: 'Pasig Wallet 2',
+            branch: 'Pasig',
+            number: '0920-789-0123',
+            balance: 43200,
+            cashIn: 100000,
+            cashOut: 56800,
+            status: 'Active',
+            lastTxn: '2024-04-29 03:50 PM',
+            txns: [{
+                ref: 'TXN-20240429-020',
+                type: 'Cash Out',
+                amount: -1500,
+                date: '2024-04-29 03:50 PM',
+                status: 'Completed',
+                staff: 'R. Villanueva'
+            }, ]
+        }, {
+            id: 'ACC-PSG-003',
+            alias: 'Pasig Reserve',
+            branch: 'Pasig',
+            number: '0920-890-1234',
+            balance: 0,
+            cashIn: 5000,
+            cashOut: 5000,
+            status: 'Inactive',
+            lastTxn: '2024-03-20 11:00 AM',
+            txns: []
+        }, ];
+
+        // ── HELPERS ───────────────────────────────────────────────────────────
+        function formatPeso(amount) {
+            return '₱' + Math.abs(amount).toLocaleString('en-PH', {
+                minimumFractionDigits: 2
+            });
+        }
+
+        function balanceClass(balance, status) {
+            if (status === 'Inactive') return 'amount-med';
+            if (balance >= 50000) return 'amount-high';
+            if (balance >= 10000) return 'amount-med';
+            return 'amount-low';
+        }
+
+        function statusBadge(status) {
+            if (status === 'Active') return '<span class="badge-active">Active</span>';
+            if (status === 'Inactive') return '<span class="badge-inactive">Inactive</span>';
+            if (status === 'Low Balance') return '<span class="badge-lowbal"><i class="bi bi-exclamation-triangle me-1"></i>Low Balance</span>';
+            return '';
+        }
+
+        function txnTypeBadge(type) {
+            return type === 'Cash In' ?
+                '<span class="badge-cashin">Cash In</span>' :
+                '<span class="badge-cashout">Cash Out</span>';
+        }
+
+        function txnStatusBadge(status) {
+            if (status === 'Completed') return '<span class="badge-success">Completed</span>';
+            if (status === 'Pending') return '<span class="badge" style="background:#fffbe6;color:#b38600;font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px;">Pending</span>';
+            return '<span class="badge" style="background:var(--gcash-red-light);color:#cc2e25;font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px;">Failed</span>';
+        }
+
+        // ── RENDER TABLE ──────────────────────────────────────────────────────
+        function renderTable(data) {
+            const tbody = document.getElementById('accountTableBody');
+            if (!data.length) {
+                tbody.innerHTML = `<tr><td colspan="10" class="text-center py-4" style="color:var(--text-muted)">No accounts found.</td></tr>`;
+                document.getElementById('recordCount').textContent = '0 accounts found';
+                document.getElementById('paginationInfo').textContent = 'Showing 0 records';
+                return;
+            }
+            tbody.innerHTML = data.map((a, i) => `
+                <tr data-id="${a.id}">
+                    <td><span class="acct-id-chip">${a.id}</span></td>
+                    <td style="font-weight:600">${a.alias}</td>
+                    <td class="text-mono" style="font-size:12.5px">${a.number}</td>
+                    <td>
+                        <span style="font-size:12px;font-weight:600;color:var(--text-secondary)">
+                            <i class="bi bi-building me-1" style="font-size:11px;color:var(--gcash-blue)"></i>${a.branch}
+                        </span>
+                    </td>
+                    <td class="${balanceClass(a.balance, a.status)}">${formatPeso(a.balance)}</td>
+                    <td style="color:var(--gcash-green);font-weight:600;font-family:'DM Mono',monospace;font-size:13px">${formatPeso(a.cashIn)}</td>
+                    <td style="color:var(--gcash-red);font-weight:600;font-family:'DM Mono',monospace;font-size:13px">${formatPeso(a.cashOut)}</td>
+                    <td>${statusBadge(a.status)}</td>
+                    <td style="font-size:12px;color:var(--text-muted)">${a.lastTxn}</td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <button class="btn btn-sm btn-outline-primary btn-icon" title="View Details" onclick="openViewModal('${a.id}')">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary btn-icon" title="Edit" onclick="">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary btn-icon" title="Transaction History" onclick="openTxnHistory('${a.id}')">
+                                <i class="bi bi-clock-history"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            document.getElementById('recordCount').textContent = `${data.length} account${data.length !== 1 ? 's' : ''} found`;
+            document.getElementById('paginationInfo').textContent = `Showing 1–${data.length} of ${data.length} records`;
+        }
+
+        // ── FILTER ────────────────────────────────────────────────────────────
+        function applyFilter() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const branch = document.getElementById('branchFilter').value;
+            const status = document.getElementById('statusFilter').value;
+            const filtered = accounts.filter(a => {
+                const matchSearch = !search || a.alias.toLowerCase().includes(search) || a.number.includes(search);
+                const matchBranch = !branch || a.branch === branch;
+                const matchStatus = !status || a.status === status;
+                return matchSearch && matchBranch && matchStatus;
+            });
+            renderTable(filtered);
+        }
+
+        function clearFilter() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('branchFilter').value = '';
+            document.getElementById('statusFilter').value = '';
+            renderTable(accounts);
+        }
+
+        // Allow Enter key on search
+        document.getElementById('searchInput').addEventListener('keydown', e => {
+            if (e.key === 'Enter') applyFilter();
+        });
+
+        // ── VIEW MODAL ────────────────────────────────────────────────────────
+        function openViewModal(id) {
+            const a = accounts.find(x => x.id === id);
+            if (!a) return;
+            document.getElementById('modalAccountAlias').textContent = a.alias + ' – ' + a.branch;
+            document.getElementById('modalAccountId').textContent = a.id;
+            document.getElementById('modalBalance').textContent = formatPeso(a.balance);
+            document.getElementById('modalCashIn').textContent = formatPeso(a.cashIn);
+            document.getElementById('modalCashOut').textContent = formatPeso(a.cashOut);
+            document.getElementById('modalDetailAlias').textContent = a.alias;
+            document.getElementById('modalDetailNumber').textContent = a.number;
+            document.getElementById('modalDetailBranch').textContent = a.branch;
+            document.getElementById('modalDetailStatus').innerHTML = statusBadge(a.status);
+
+            const recentTbody = document.getElementById('modalRecentTxns');
+            if (!a.txns.length) {
+                recentTbody.innerHTML = `<tr><td colspan="5" class="text-center py-3" style="color:var(--text-muted);font-size:12px">No recent transactions.</td></tr>`;
+            } else {
+                recentTbody.innerHTML = a.txns.map(t => `
+                    <tr>
+                        <td class="text-mono" style="font-size:11px">${t.ref}</td>
+                        <td>${txnTypeBadge(t.type)}</td>
+                        <td class="${t.amount > 0 ? 'amount-high' : 'amount-low'}" style="font-family:'DM Mono',monospace;font-size:12px">${t.amount > 0 ? '+' : ''}${formatPeso(t.amount)}</td>
+                        <td style="font-size:11px;color:var(--text-muted)">${t.date}</td>
+                        <td>${txnStatusBadge(t.status)}</td>
+                    </tr>
+                `).join('');
+            }
+            new bootstrap.Modal(document.getElementById('viewAccountModal')).show();
+        }
+
+        // ── TXN HISTORY MODAL ─────────────────────────────────────────────────
+        function openTxnHistory(id) {
+            const a = accounts.find(x => x.id === id);
+            if (!a) return;
+            document.getElementById('txnHistoryTitle').textContent = a.alias + ' – Transaction History';
+            document.getElementById('txnHistorySubtitle').textContent = a.id + ' · ' + a.number;
+            const tbody = document.getElementById('txnHistoryBody');
+            if (!a.txns.length) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-3" style="color:var(--text-muted);font-size:12px">No transactions recorded.</td></tr>`;
+            } else {
+                tbody.innerHTML = a.txns.map(t => `
+                    <tr>
+                        <td class="text-mono" style="font-size:11px">${t.ref}</td>
+                        <td>${txnTypeBadge(t.type)}</td>
+                        <td class="${t.amount > 0 ? 'amount-high' : 'amount-low'}" style="font-family:'DM Mono',monospace;font-size:12px">${t.amount > 0 ? '+' : ''}${formatPeso(t.amount)}</td>
+                        <td style="font-size:12px">${t.staff}</td>
+                        <td style="font-size:11px;color:var(--text-muted)">${t.date}</td>
+                        <td>${txnStatusBadge(t.status)}</td>
+                    </tr>
+                `).join('');
+            }
+            new bootstrap.Modal(document.getElementById('txnHistoryModal')).show();
+        }
+
+        // ── SIDEBAR MOBILE TOGGLE ─────────────────────────────────────────────
+        document.getElementById('sidebarToggle').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('open');
+        });
+
+        // ── INIT ──────────────────────────────────────────────────────────────
+        renderTable(accounts);
+    </script>
+</body>
+
+</html>
